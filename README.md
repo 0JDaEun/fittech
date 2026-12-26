@@ -75,7 +75,7 @@ flask/
 requirements.txt   초기 Python 의존성 목록
 ```
 
-> **유지보수 상태 (2026-11-26)**: 2024년 팀 프로젝트 원본을 보존하고 있다. 별도 보안 검토 브랜치에서 DB·Flask 설정 분리와 Python 캐시 정리를 진행했으며 [오프라인 CI 4개 테스트 및 문법 검사](https://github.com/0JDaEun/fittech/actions/runs/45730910777)가 통과했다. 모델 로딩, 실제 DB 및 카메라 연동은 미검증 상태다. [설정 가이드](https://github.com/0JDaEun/fittech/blob/security/config-hardening/docs/SECURITY_SETUP.md) · [검증 범위](https://github.com/0JDaEun/fittech/blob/security/config-hardening/docs/SECURITY_VALIDATION.md)
+> **유지보수 상태 (2026-12-26)**: 2024년 팀 프로젝트로, 현재 운영하지 않는다. 소스에 있던 Supabase 연결 정보를 제거하고 환경 변수로 분리했다. 필요한 변수는 [.env.example](.env.example)에 있으며, 앱이 `.env`를 자동으로 읽지는 않으므로 셸에서 설정한다.
 
 ## 07. 실행 환경과 재현성
 
@@ -86,7 +86,7 @@ cd flask
 python app.py
 ```
 
-단, 기존 requirements.txt에는 오래된 TensorFlow 버전과 재정리가 필요한 패키지 항목이 있다. 호환 버전을 확정하고 하드코딩된 연결 설정을 안전하게 분리한 뒤 실행해야 한다. 현재 문서 작성 단계에서 신규 설치·실시간 카메라 추론은 검증하지 않았다.
+단, 기존 requirements.txt에는 오래된 TensorFlow 버전과 재정리가 필요한 패키지 항목이 있다. 호환 버전을 확정하고 환경 변수를 설정한 뒤 실행해야 한다. 현재 문서 작성 단계에서 신규 설치·실시간 카메라 추론은 검증하지 않았다.
 
 ## 08. 한계 및 개선 방향
 
