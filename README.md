@@ -45,11 +45,11 @@ flowchart LR
 
 ### 사용자 맞춤 추천
 
-[flask/recommend.py](flask/recommend.py)는 사용자 프로필과 추천 대상 벡터를 구성하고 코사인 유사도를 이용해 후보를 비교한다. 이 값은 벡터 간 유사도를 나타내며 운동의 임상적 효과나 적합성을 검증하는 지표는 아니다.
+[flask/views/survey_views.py](flask/views/survey_views.py)의 `/recommend`와 [flask/recommend.py](flask/recommend.py)는 사용자 프로필과 추천 대상 벡터를 구성하고 코사인 유사도를 이용해 후보를 비교한다. 이 값은 벡터 간 유사도를 나타내며 운동의 임상적 효과나 적합성을 검증하는 지표는 아니다.
 
 ### 데이터 관리
 
-[flask/views/survey_views.py](flask/views/survey_views.py)는 사용자 설문을 처리하고 응답을 Supabase에 저장한다. 사용자 입력을 추천 과정에서 활용할 수 있는 데이터로 구조화한다.
+[flask/views/survey_views.py](flask/views/survey_views.py)는 사용자 설문을 처리하고 응답을 Supabase에 저장한다. 사용자 입력을 추천 과정에서 활용할 수 있는 데이터로 구조화한다. 저장소의 `survey_data.json`은 형식을 보여 주는 가상 예시다.
 
 ## 05. 개인 기여
 
@@ -59,6 +59,9 @@ flowchart LR
 | --- | --- |
 | 설문 응답 JSON 구조화 | [commit](https://github.com/0JDaEun/fittech/commit/515d2760d8f9d09677b7cc37b40d08a10c9397c6) |
 | Supabase 데이터 저장 | [commit](https://github.com/0JDaEun/fittech/commit/519cc6277ace7afb3d2e62fb941cecf6da5b58b7) |
+| 설문 문항을 하나씩 보여 주는 화면과 응답 갱신 | [commit](https://github.com/0JDaEun/fittech/commit/6a68e67) |
+| 설문 결과를 추천으로 연결, 추천 오류 수정 | [commit](https://github.com/0JDaEun/fittech/commit/b55dabc) |
+| 설문 응답 중복 저장 방지 | [commit](https://github.com/0JDaEun/fittech/commit/29e37d8) |
 | 회원가입 필드명 오류 수정 | [commit](https://github.com/0JDaEun/fittech/commit/b3130293c527d6a111d0860e8d9ea61f05ef41ac) |
 
 ## 06. 코드 구조

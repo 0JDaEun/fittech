@@ -1,50 +1,48 @@
-// survey.js 파일의 내용
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.querySelector('form');
+    
+    form.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        
+        const formData = new FormData(form);
+        const data = {};
+        
+        formData.forEach((value, key) => {
+            if (data[key]) {
+                if (Array.isArray(data[key])) {
+                    data[key].push(value);
+                } else {
+                    data[key] = [data[key], value];
+                }
+            } else {
+                data[key] = value;
+            }
+        });
 
-document.addEventListener('DOMContentLoaded', function() {
-  const form = document.querySelector('form');
+        try {
+            const response = await fetch('http://127.0.0.1:5000/survey_answer', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
 
-  form.addEventListener('submit', function(event) {
-      event.preventDefault(); // 폼 제출 방지
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
 
-      const formData = {
-          'gender': getRadioValue('gender'),
-          'age': getRadioValue('age'),
-          'difficulty': getRadioValue('difficulty'),
-          'purpose': getRadioValue('purpose'),
-          'body': getRadioValue('body'),
-          'time': getRadioValue('time')
-      };
+            const result = await response.json();
 
-      // fetch API를 사용하여 백엔드로 데이터 전송
-      fetch('/survey', {
-          method: 'POST',
-          headers: {
-              'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(formData)
-      })
-      .then(response => {
-          if (!response.ok) {
-              throw new Error('Network response was not ok');
-          }
-          return response.json();
-      })
-      .then(data => {
-          console.log(data); // 성공적으로 요청을 처리한 경우
-      })
-      .catch(error => {
-          console.error('There was a problem with your fetch operation:', error); // 요청이 실패한 경우
-      });
-  });
-
-  // 선택된 라디오 버튼 값 가져오는 함수
-  function getRadioValue(name) {
-      const radios = document.getElementsByName(name);
-      for (let i = 0; i < radios.length; i++) {
-          if (radios[i].checked) {
-              return radios[i].value;
-          }
-      }
-      return null; // 선택된 라디오 버튼이 없는 경우
-  }
+            if (result.success) {
+                alert(result.message);
+                window.location.href = '/recommend';
+            } else {
+                alert('설문을 제출하는 중 문제가 발생했습니다: ' + result.message);
+            }
+        } catch (error) {
+            alert('설문을 제출하는 중 문제가 발생했습니다: ' + error.message);
+        }
+    });
 });
+

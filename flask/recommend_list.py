@@ -2,6 +2,18 @@ import pandas as pd
 import numpy as np
 import json
 from sklearn.metrics.pairwise import cosine_similarity
+from db_config import supabase
+
+
+data = supabase.from_("answers").select("*").execute()
+
+survey_data = data.json()
+survey_data = json.loads(survey_data)
+
+print(survey_data['data'])
+
+with open('survey_data.json', 'w') as json_file:
+    json.dump(survey_data['data'], json_file, indent=4)
 
 # 엑셀 파일에서 요가 데이터베이스 불러오기
 yoga_df = pd.read_excel("yoga_data.xlsx", engine='openpyxl')
@@ -116,9 +128,9 @@ for user_data in user_profiles:
         'recommended_poses': [pose for pose, similarity in recommended_poses]
     })
 
-# 추천된 요가 동작 출력
-for recommendation in all_recommendations:
-    print(f"사용자 ID: {recommendation['user_id']}")
-    print("추천된 요가 동작:")
-    print(recommendation['recommended_poses'])
-    print()  # 사용자 간 구분을 위한 공백
+# # 추천된 요가 동작 출력
+# for recommendation in all_recommendations:
+#     print(f"사용자 ID: {recommendation['user_id']}")
+#     print("추천된 요가 동작:")
+#     print(recommendation['recommended_poses'])
+#     print()  # 사용자 간 구분을 위한 공백

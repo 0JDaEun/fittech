@@ -46,7 +46,6 @@ def home():
     return render_template('home.html')
 
 
-
 # 연락처 페이지
 @app.route('/contact')
 def contact():

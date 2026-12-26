@@ -1,0 +1,118 @@
+{% extends 'base.html' %} {% block head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+<link href="./static/css/styles3.css" rel="stylesheet" />
+<head>
+    <meta charset="UTF-8">
+    <title>Yoga Recommendations</title>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %} {% block content %}
+<header
+  class="masthead"
+  style="background-image: url('./static/img/yoga.jpg'); background-size: cover"
+></header>
+<style>
+  @font-face {
+    font-family: "SUITE-Regular";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Regular.woff2")
+      format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+  .gothic-a1-regular,
+  * {
+    font-family: "Gothic A1", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .display-4,
+  .p-5 {
+    font-family: "SUITE-Regular", Arial, sans-serif;
+  }
+
+  .box {
+    font-family: "SUITE-Regular", Arial, sans-serif;
+    float: left;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    background-color: #ffffff;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Added for positioning the icon */
+  }
+  .left-right-box {
+    height: 400px; /* Reduced height for left and right boxes */
+    margin-top: 50px; /* Adjust margin-top to align the bottom */
+  }
+  .center-box {
+    height: 450px; /* Original height for center box */
+  }
+  .second {
+    margin-top: 100px;
+    max-width: 250px;
+    height: 350px
+  }
+  .main {
+    max-width: 300px;
+  }
+  .discribe {
+    font-size: small;
+  }
+  .img {
+    width: 200px;
+    height: 200px;
+    background-color: beige;
+  }
+  .icon {
+    position: absolute;
+    top: -30px; /* Adjust as needed */
+    left: -60px; /* Adjust as needed */
+    width: 120px; /* Adjust as needed */
+    height: 120px; /* Adjust as needed */
+  }
+</style>
+
+
+<div class="d-flex text-center">
+  <div class="container">
+    <h3>{{ session['user_name'] }}님에게 가장 어울리는 동작이에요.</h3>
+    {% for recommendation in recommendations %}
+      {% if recommendation.answerby == session_id %}
+        <div class="row my-5 justify-content-center">
+          <!-- Define the specific order for the poses -->
+          {% set reordered_poses = [recommendation.recommended_poses[1], recommendation.recommended_poses[0], recommendation.recommended_poses[2]] %}
+          {% for pose in reordered_poses %}
+            <div class="col box mx-5 main d-flex justify-content-center {% if loop.index == 2 %}center-box{% else %}left-right-box{% endif %}">
+              {% if loop.index == 2 %}
+                <img src="https://cdn-icons-png.flaticon.com/512/3712/3712572.png" class="icon" alt="Icon">
+              {% endif %}
+              <div class="img mb-3 rounded-5">
+                <img src="{{ url_for('static', filename='img/yogas/' ~ pose ~ '.png') }}" alt="{{ pose }}" style="max-width: 100%; height: auto;">
+              </div>
+              <div class="my-4">{{pose}}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endfor %}
+
+    <div>
+      <a class="btn btn-primary btn-xl rounded-pill my-3" href="/" style="background-color: #000; border-color: #000;">요가 하러가기</a>
+    </div>
+
+  </div>
+</div>
+
+
+
+{% endblock %} {% block footer %}
+<footer class="py-5 bg-dark">
+  <div class="container">
+    <p class="m-0 text-center text-white">Copyright &copy; Fitech 2023</p>
+  </div>
+</footer>
+{% endblock %}
